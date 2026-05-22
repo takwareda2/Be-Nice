@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Be Nice | Official Store</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="WhatsApp_Image_2026-05-22_at_8.46.47_PM-removebg-preview.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root{
+
+      --bg:#f5f5f5;
+      --white:#ffffff;
+      --black:#111111;
+      --gray:#777777;
+      --main:#8b0015;
+      --hover:#5e000f;
+    }
+
+    *{
+
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--black);
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+
+      background:rgba(255,255,255,0.9);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(0,0,0,0.05);
+      padding:14px 0;
+    }
+
+    .navbar-brand img{
+
+      height:55px;
+      width:auto;
+      object-fit:contain;
+    }
+
+    .nav-link{
+
+      color:var(--gray)!important;
+      font-weight:500;
+      margin:0 10px;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-link:hover{
+
+      color:var(--black)!important;
+    }
+
+    .nav-link::after{
+
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-4px;
+      width:0;
+      height:2px;
+      background:var(--main);
+      transition:0.3s;
+    }
+
+    .nav-link:hover::after{
+
+      width:100%;
+    }
+
+    /* SEARCH */
+
+    .search-input{
+
+      border-radius:50px;
+      border:none;
+      padding:12px 20px;
+      width:240px;
+
+      background:white;
+
+      box-shadow:0 5px 15px rgba(0,0,0,0.06);
+
+      transition:0.3s;
+    }
+
+    .search-input:focus{
+
+      outline:none;
+
+      border:1px solid var(--main);
+
+      box-shadow:0 5px 20px rgba(139,0,21,0.2);
+    }
+
+    /* HERO */
+
+    .hero{
+
+      min-height:90vh;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+
+      padding:100px 20px;
+
+      background:
+      linear-gradient(rgba(245,245,245,0.92),rgba(245,245,245,0.92)),
+      url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop') center/cover;
+    }
+
+    .hero-logo{
+
+      width:240px;
+      margin-bottom:25px;
+    }
+
+    .hero h1{
+
+      font-size:70px;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+
+    .hero h1 span{
+
+      color:var(--main);
+    }
+
+    .hero p{
+
+      max-width:700px;
+      margin:auto;
+
+      color:var(--gray);
+
+      font-size:18px;
+      line-height:1.8;
+    }
+
+    .hero-btn{
+
+      display:inline-block;
+
+      margin-top:35px;
+
+      padding:14px 38px;
+
+      background:var(--main);
+
+      color:white;
+
+      text-decoration:none;
+
+      border-radius:60px;
+
+      transition:0.35s;
+
+      font-weight:600;
+
+      box-shadow:0 10px 25px rgba(139,0,21,0.2);
+    }
+
+    .hero-btn:hover{
+
+      background:var(--hover);
+
+      transform:translateY(-4px);
+    }
+
+    /* SECTION */
+
+    .section-title{
+
+      text-align:center;
+
+      margin:80px 0 50px;
+    }
+
+    .section-title h2{
+
+      font-size:38px;
+
+      font-weight:700;
+
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+
+      color:var(--gray);
+    }
+
+    /* PRODUCT CARD */
+
+    .product-card{
+
+      background:rgba(255,255,255,0.75);
+
+      backdrop-filter:blur(10px);
+
+      border-radius:28px;
+
+      overflow:hidden;
+
+      transition:0.4s;
+
+      border:1px solid rgba(255,255,255,0.4);
+
+      height:100%;
+
+      cursor:pointer;
+
+      position:relative;
+
+      will-change: transform, opacity;
+    }
+
+    .product-card:hover{
+
+      transform:translateY(-12px) scale(1.02);
+
+      box-shadow:0 20px 45px rgba(0,0,0,0.12);
+    }
+
+    .product-image{
+
+      width:100%;
+      height:320px;
+
+      object-fit:cover;
+
+      transition:0.5s;
+    }
+
+    .product-card:hover .product-image{
+
+      transform:scale(1.05);
+    }
+
+    .product-info{
+
+      padding:22px;
+
+      text-align:center;
+    }
+
+    .product-name{
+
+      font-size:18px;
+
+      font-weight:600;
+
+      margin-bottom:10px;
+    }
+
+    .product-price{
+
+      color:var(--main);
+
+      font-weight:700;
+
+      font-size:20px;
+    }
+
+    .old-price{
+
+      text-decoration:line-through;
+
+      color:gray;
+
+      margin-top:5px;
+    }
+
+    .product-size{
+
+      color:var(--gray);
+
+      font-size:14px;
+
+      margin-top:10px;
+    }
+
+    .offer-badge{
+
+      position:absolute;
+
+      top:15px;
+      left:15px;
+
+      background:#ff5a5a;
+
+      color:white;
+
+      padding:8px 14px;
+
+      border-radius:50px;
+
+      font-size:14px;
+
+      font-weight:600;
+
+      z-index:5;
+    }
+
+    /* ABOUT */
+
+    .about-section{
+
+      background:white;
+
+      border-radius:35px;
+
+      padding:60px;
+
+      margin-top:100px;
+    }
+
+    .about-section img{
+
+      width:100%;
+
+      border-radius:25px;
+
+      object-fit:cover;
+    }
+
+    .about-section h3{
+
+      font-size:42px;
+
+      margin-bottom:20px;
+
+      font-weight:700;
+    }
+
+    .about-section p{
+
+      color:var(--gray);
+
+      line-height:1.9;
+
+      font-size:17px;
+    }
+
+    /* FOOTER */
+
+    footer{
+
+      margin-top:100px;
+
+      padding:30px 0;
+
+      text-align:center;
+
+      color:var(--gray);
+
+      font-size:14px;
+    }
+
+    /* SMOOTH SCROLL ANIMATION */
+
+    .fade-up{
+
+      opacity:0;
+
+      transform:translateY(60px) scale(0.95);
+
+      transition:
+      opacity 0.8s ease,
+      transform 0.8s ease;
+    }
+
+    .fade-up.active{
+
+      opacity:1;
+
+      transform:translateY(0) scale(1);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .hero h1{
+
+        font-size:42px;
+      }
+
+      .hero p{
+
+        font-size:16px;
+      }
+
+      .hero-logo{
+
+        width:180px;
+      }
+
+      .section-title h2{
+
+        font-size:28px;
+      }
+
+      .product-image{
+
+        height:250px;
+      }
+
+      .about-section{
+
+        padding:30px;
+      }
+
+      .about-section h3{
+
+        font-size:30px;
+      }
+
+      .search-input{
+
+        width:100%;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+
+    <div class="container">
+
+      <a class="navbar-brand" href="#">
+
+        <img
+          src="WhatsApp_Image_2026-05-22_at_8.46.47_PM-removebg-preview.png"
+          alt="Be Nice Logo"
+        >
+
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navMenu"
+      >
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+
+        <div class="navbar-nav ms-auto">
+
+          <a class="nav-link" href="#home">Home</a>
+
+          <a class="nav-link" href="#products">Products</a>
+
+          <a class="nav-link" href="#offers">Offers</a>
+
+          <a class="nav-link" href="#about">About</a>
+
+        </div>
+
+        <div class="d-flex ms-lg-4 mt-3 mt-lg-0">
+
+          <input
+            type="text"
+            id="searchInput"
+            class="form-control search-input"
+            placeholder="Search products..."
+          >
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div>
+
+      <img
+        src="WhatsApp_Image_2026-05-22_at_8.46.47_PM-removebg-preview.png"
+        alt="Be Nice Logo"
+        class="hero-logo"
+      >
+
+      <h1>
+
+        Modern Fashion
+
+        <span>Minimal Style</span>
+
+      </h1>
+
+      <p>
+
+        Discover premium fashion pieces with elegant style,
+        affordable prices, and a modern shopping experience.
+
+      </p>
+
+      <a href="#products" class="hero-btn">
+
+        Shop Now
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- PRODUCTS -->
+
+  <div class="container" id="products">
+
+    <!-- SHOES -->
+
+    <div class="section-title fade-up">
+
+      <h2>Shoes Collection</h2>
+
+      <p>Elegant shoes for every outfit</p>
+
+    </div>
+
+    <div id="shoesGrid" class="row g-4"></div>
+
+    <!-- CLOTH -->
+
+    <div class="section-title fade-up">
+
+      <h2>Clothes Collection</h2>
+
+      <p>Simple and modern fashion</p>
+
+    </div>
+
+    <div id="clothGrid" class="row g-4"></div>
+
+    <!-- HOME WEAR -->
+
+    <div class="section-title fade-up">
+
+      <h2>Home Wear</h2>
+
+      <p>Comfort meets style</p>
+
+    </div>
+
+    <div id="homeWearGrid" class="row g-4"></div>
+
+    <!-- OFFERS -->
+
+    <div class="section-title fade-up" id="offers">
+
+      <h2>Special Offers</h2>
+
+      <p>Best deals this week</p>
+
+    </div>
+
+    <div id="salesGrid" class="row g-4"></div>
+
+    <!-- ABOUT -->
+
+    <div class="about-section fade-up" id="about">
+
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+
+          <img
+            src="WhatsApp_Image_2026-05-22_at_8.46.47_PM-removebg-preview.png"
+            alt="Be Nice"
+          >
+
+        </div>
+
+        <div class="col-lg-6">
+
+          <h3>About Be Nice</h3>
+
+          <p>
+
+            Be Nice is a modern fashion store focused on simplicity,
+            comfort, and affordable prices.
+
+          </p>
+
+          <p>
+
+            We carefully choose every item to help you look stylish every day
+            with premium quality and modern designs.
+
+          </p>
+
+          <a href="#products" class="hero-btn">
+
+            Explore Collection
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026 Be Nice — Designed by Takwa Reda
+
+  </footer>
+
+  <!-- SCRIPT -->
+
+  <script>
+
+    function viewProduct(encodedData){
+
+      localStorage.setItem(
+        'selectedProduct',
+        decodeURIComponent(encodedData)
+      );
+
+      window.location.href='product-detail.html';
+    }
+
+    function renderProductCard(p, isOffer=false){
+
+      const safeData =
+      encodeURIComponent(JSON.stringify(p));
+
+      let discountHTML='';
+
+      if(isOffer && p.oldPrice){
+
+        const discount = Math.round(
+          ((parseFloat(p.oldPrice)-parseFloat(p.price))
+          /parseFloat(p.oldPrice))*100
+        );
+
+        discountHTML =
+        `<div class="offer-badge">-${discount}%</div>`;
+      }
+
+      const card = `
+
+      <div
+        class="col-6 col-md-4 col-lg-3 fade-up product-item"
+        data-name="${p.name.toLowerCase()}"
+      >
+
+        <div class="product-card"
+        onclick="viewProduct('${safeData}')">
+
+          ${discountHTML}
+
+          <img
+            src="${p.mainImg}"
+            class="product-image"
+            onerror="this.src='https://placehold.co/400x600?text=Image'"
+          >
+
+          <div class="product-info">
+
+            <div class="product-name">
+              ${p.name}
+            </div>
+
+            <div class="product-price">
+              ${p.price} EGP
+            </div>
+
+            ${isOffer ? `
+              <div class="old-price">
+                ${p.oldPrice} EGP
+              </div>
+            ` : ''}
+
+            <div class="product-size">
+              ${p.sizes ? 'Sizes: ' + p.sizes : ''}
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+      `;
+
+      const grid=document.getElementById(p.category);
+
+      if(grid){
+
+        grid.innerHTML += card;
+      }
+    }
+
+    window.onload = () => {
+
+      const mainSheet =
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vRvOH11OPeKIcfNKO4UsVzpvM3q8emqa4KwUOeI4jRcuNjIoLPoxJSSppEf9ULR68vyiRvA__Vr2QPS/pub?output=csv";
+
+      const offerSheet =
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vTMuQr2eQNIqLqFa2Cm_wrGOGGmkO2ehYhicvQx3rNlPjIXk8SDGJA5dvBDts5DIZqexYM2gW_OPMcQ/pub?output=csv";
+
+      fetch(mainSheet)
+
+      .then(r => r.text())
+
+      .then(data => {
+
+        data.split(/\r?\n/).slice(1).forEach(row => {
+
+          const c = row.split(',');
+
+          if(c.length >= 4 && c[0].trim() !== ''){
+
+            renderProductCard({
+
+              category:c[0].trim(),
+
+              name:c[1].trim(),
+
+              price:c[2].trim(),
+
+              mainImg:c[3].trim(),
+
+              sizes:c[4] ? c[4].trim() : ''
+
+            });
+          }
+        });
+
+        revealAnimation();
+      });
+
+      fetch(offerSheet)
+
+      .then(r => r.text())
+
+      .then(data => {
+
+        data.split(/\r?\n/).slice(1).forEach(row => {
+
+          const c = row.split(',');
+
+          if(c.length >= 5 && c[0].trim() !== ''){
+
+            renderProductCard({
+
+              category:'salesGrid',
+
+              name:c[1],
+
+              price:c[2],
+
+              oldPrice:c[3],
+
+              mainImg:c[4],
+
+              sizes:c[5] ? c[5].trim() : ''
+
+            }, true);
+          }
+        });
+
+        revealAnimation();
+      });
+
+    }
+
+    /* SEARCH */
+
+    document.addEventListener('input', function(e){
+
+      if(e.target.id === 'searchInput'){
+
+        const value =
+        e.target.value.toLowerCase();
+
+        const products =
+        document.querySelectorAll('.product-item');
+
+        products.forEach(product => {
+
+          const name =
+          product.dataset.name;
+
+          if(name.includes(value)){
+
+            product.style.display='block';
+
+          }else{
+
+            product.style.display='none';
+          }
+        });
+      }
+    });
+
+    /* SMOOTH SCROLL ANIMATION */
+
+    function revealAnimation(){
+
+      const reveals =
+      document.querySelectorAll('.fade-up');
+
+      const observer =
+      new IntersectionObserver((entries) => {
+
+        entries.forEach((entry,index) => {
+
+          if(entry.isIntersecting){
+
+            setTimeout(() => {
+
+              entry.target.classList.add('active');
+
+            }, index * 100);
+          }
+        });
+
+      },{
+
+        threshold:0.15
+
+      });
+
+      reveals.forEach(el => {
+
+        observer.observe(el);
+      });
+    }
+
+  </script>
+
+  <!-- Bootstrap -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
